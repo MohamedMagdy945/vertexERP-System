@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Domain.Modules.Catalog.Entities;
+using VertexERP.Domain.Modules.HR.Employee;
 using VertexERP.Domain.Modules.Identity.Entities;
 using VertexERP.Domain.Modules.Inventory.Entities;
 using VertexERP.Domain.Modules.Notifications.Entities;
@@ -27,6 +28,10 @@ public class AppDbContext : DbContext, IAppDbContext
     public DbSet<Warehouse> Warehouses { get; set; }
     public DbSet<Stock> Stocks { get; set; }
     public DbSet<StockMovement> StockMovements { get; set; }
+
+    // HR
+    public DbSet<Employee> Employees { get; set; }
+    public DbSet<Department> Departments { get; set; }
 
     // Notifications
     public DbSet<Notification> Notifications { get; set; }

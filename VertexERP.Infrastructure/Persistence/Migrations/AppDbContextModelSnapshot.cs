@@ -22,7 +22,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.Category", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.Category", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.MeasurementUnit", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.MeasurementUnit", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -76,7 +76,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Units", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.Product", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -135,7 +135,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.ProductImage", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.ProductImage", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -169,7 +169,83 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("ProductImages", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.RefreshToken", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.HR.Employee.Department", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Departments", (string)null);
+                });
+
+            modelBuilder.Entity("VertexERP.Domain.Modules.HR.Employee.Employee", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EmployeeNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly>("HireDate")
+                        .HasColumnType("date");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("JobTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("EmployeeNumber")
+                        .IsUnique();
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Employees", (string)null);
+                });
+
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -226,7 +302,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("RefreshTokens", "identity");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.Role", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.Role", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -255,7 +331,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Roles", "identity");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.RolePermission", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.RolePermission", b =>
                 {
                     b.Property<Guid>("RoleId")
                         .HasColumnType("uniqueidentifier");
@@ -269,7 +345,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("RolePermissions", "identity");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.User", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -317,7 +393,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Users", "identity");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.UserRole", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.UserRole", b =>
                 {
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
@@ -332,7 +408,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("UserRoles", "identity");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.Stock", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.Stock", b =>
                 {
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
@@ -365,7 +441,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Stocks", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.StockAdjustment", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.StockAdjustment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -431,7 +507,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("StockAdjustments", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.StockMovement", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.StockMovement", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -484,7 +560,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("StockMovements", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.Warehouse", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.Warehouse", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -519,7 +595,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Warehouses", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Notifications.Entities.Notification", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Notifications.Entities.Notification", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -552,7 +628,7 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("Notifications", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Notifications.Entities.NotificationRecipient", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Notifications.Entities.NotificationRecipient", b =>
                 {
                     b.Property<Guid>("NotificationId")
                         .HasColumnType("uniqueidentifier");
@@ -582,15 +658,15 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.ToTable("NotificationRecipients", (string)null);
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.Product", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.Product", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.Category", "Category")
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.MeasurementUnit", "Unit")
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.MeasurementUnit", "Unit")
                         .WithMany()
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -601,9 +677,9 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.ProductImage", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.ProductImage", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.Product", "Product")
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.Product", "Product")
                         .WithMany("Images")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -612,9 +688,20 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.RefreshToken", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.HR.Employee.Employee", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", "User")
+                    b.HasOne("VertexERP.Domain.Modules.HR.Employee.Department", "Department")
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.RefreshToken", b =>
+                {
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", "User")
                         .WithMany("RefreshTokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -623,9 +710,9 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.RolePermission", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.RolePermission", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.Role", "Role")
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.Role", "Role")
                         .WithMany("RolePermissions")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -634,15 +721,15 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Role");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.UserRole", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.UserRole", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.Role", "Role")
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.Role", "Role")
                         .WithMany("UserRoles")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", "User")
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", "User")
                         .WithMany("UserRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -653,15 +740,15 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.Stock", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.Stock", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.Product", "Product")
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Inventory.Entities.Warehouse", "Warehouse")
+                    b.HasOne("VertexERP.Domain.Modules.Inventory.Entities.Warehouse", "Warehouse")
                         .WithMany("Stocks")
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -672,52 +759,52 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.StockAdjustment", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.StockAdjustment", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", null)
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("ApprovedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.Product", null)
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.Product", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", null)
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("RejectedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", null)
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("RequestedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Inventory.Entities.Warehouse", null)
+                    b.HasOne("VertexERP.Domain.Modules.Inventory.Entities.Warehouse", null)
                         .WithMany()
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.StockMovement", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.StockMovement", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Identity.Entities.User", "PerformedByUser")
+                    b.HasOne("VertexERP.Domain.Modules.Identity.Entities.User", "PerformedByUser")
                         .WithMany()
                         .HasForeignKey("PerformedByUserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Catalog.Entities.Product", "Product")
+                    b.HasOne("VertexERP.Domain.Modules.Catalog.Entities.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("VertexERP.Domain.Module.Inventory.Entities.Warehouse", "Warehouse")
+                    b.HasOne("VertexERP.Domain.Modules.Inventory.Entities.Warehouse", "Warehouse")
                         .WithMany()
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -730,9 +817,9 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Notifications.Entities.NotificationRecipient", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Notifications.Entities.NotificationRecipient", b =>
                 {
-                    b.HasOne("VertexERP.Domain.Module.Notifications.Entities.Notification", "Notification")
+                    b.HasOne("VertexERP.Domain.Modules.Notifications.Entities.Notification", "Notification")
                         .WithMany("Recipients")
                         .HasForeignKey("NotificationId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -741,36 +828,41 @@ namespace VertexERP.Infrastructure.Persistence.Migrations
                     b.Navigation("Notification");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.Category", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.Category", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Catalog.Entities.Product", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Catalog.Entities.Product", b =>
                 {
                     b.Navigation("Images");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.Role", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.HR.Employee.Department", b =>
+                {
+                    b.Navigation("Employees");
+                });
+
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.Role", b =>
                 {
                     b.Navigation("RolePermissions");
 
                     b.Navigation("UserRoles");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Identity.Entities.User", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Identity.Entities.User", b =>
                 {
                     b.Navigation("RefreshTokens");
 
                     b.Navigation("UserRoles");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Inventory.Entities.Warehouse", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Inventory.Entities.Warehouse", b =>
                 {
                     b.Navigation("Stocks");
                 });
 
-            modelBuilder.Entity("VertexERP.Domain.Module.Notifications.Entities.Notification", b =>
+            modelBuilder.Entity("VertexERP.Domain.Modules.Notifications.Entities.Notification", b =>
                 {
                     b.Navigation("Recipients");
                 });

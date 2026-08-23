@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VertexERP.Application.Shared.Constant;
 using VertexERP.Domain.Modules.Identity.Entities;
+using VertexERP.Infrastructure.Common.Constants;
 
 namespace VertexERP.Infrastructure.Persistence.Configurations.Identity;
 

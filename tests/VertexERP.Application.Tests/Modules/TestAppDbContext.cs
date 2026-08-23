@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Domain.Modules.Catalog.Entities;
+using VertexERP.Domain.Modules.HR.Employee;
 using VertexERP.Domain.Modules.Identity.Entities;
 using VertexERP.Domain.Modules.Inventory.Entities;
 using VertexERP.Domain.Modules.Notifications.Entities;
@@ -38,6 +39,10 @@ public class TestAppDbContext : DbContext, IAppDbContext
     public DbSet<NotificationRecipient> NotificationRecipients => throw new NotImplementedException();
 
     public DbSet<StockAdjustment> StockAdjustments => throw new NotImplementedException();
+
+    public DbSet<Employee> Employees => throw new NotImplementedException();
+
+    public DbSet<Department> Departments => throw new NotImplementedException();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexERP.Domain.Modules.Catalog.Entities;
+using VertexERP.Domain.Modules.HR.Employee;
 using VertexERP.Domain.Modules.Identity.Entities;
 using VertexERP.Domain.Modules.Inventory.Entities;
 using VertexERP.Domain.Modules.Notifications.Entities;
@@ -31,6 +32,10 @@ public interface IAppDbContext
     // Notifications
     DbSet<Notification> Notifications { get; }
     DbSet<NotificationRecipient> NotificationRecipients { get; }
+
+    // HR
+    DbSet<Employee> Employees { get; }
+    DbSet<Department> Departments { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

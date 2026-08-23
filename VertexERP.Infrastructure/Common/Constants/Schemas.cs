@@ -1,4 +1,4 @@
-﻿namespace VertexERP.Application.Shared.Constant;
+﻿namespace VertexERP.Infrastructure.Common.Constants;
 
 public static class Schemas
 {
