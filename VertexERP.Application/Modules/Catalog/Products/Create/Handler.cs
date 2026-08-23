@@ -4,7 +4,7 @@ using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Common.Abstractions.Storage;
 using VertexERP.Application.Common.Extensions;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Catalog.Entities;
+using VertexERP.Domain.Modules.Catalog.Entities;
 
 namespace VertexERP.Application.Modules.Catalog.Products.Create;
 

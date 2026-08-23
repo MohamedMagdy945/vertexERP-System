@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Abstractions.Persistence;
-using VertexERP.Domain.Module.Catalog.Entities;
-using VertexERP.Domain.Module.Identity.Entities;
-using VertexERP.Domain.Module.Inventory.Entities;
-using VertexERP.Domain.Module.Notifications.Entities;
+using VertexERP.Domain.Modules.Catalog.Entities;
+using VertexERP.Domain.Modules.Identity.Entities;
+using VertexERP.Domain.Modules.Inventory.Entities;
+using VertexERP.Domain.Modules.Notifications.Entities;
 
 namespace VertexERP.Application.Tests.Modules;
 

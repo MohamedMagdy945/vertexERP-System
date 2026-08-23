@@ -14,10 +14,10 @@ public static class ApplicationRegistration
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         services.Scan(scan => scan
-         .FromAssemblyOf<ApplicationAssemblyMarker>()
-         .AddClasses(classes => classes.AssignableTo<IHandler>())
-         .AsSelf()
-         .WithScopedLifetime());
+            .FromAssemblyOf<ApplicationAssemblyMarker>()
+            .AddClasses(classes => classes.AssignableTo<IHandler>())
+            .AsSelf()
+            .WithScopedLifetime());
 
         services.ConfigureHttpJsonOptions(options =>
         {

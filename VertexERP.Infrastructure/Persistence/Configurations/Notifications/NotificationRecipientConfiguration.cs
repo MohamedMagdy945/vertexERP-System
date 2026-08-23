@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VertexERP.Domain.Module.Notifications.Entities;
+using VertexERP.Domain.Modules.Notifications.Entities;
 
 public sealed class NotificationRecipientConfiguration
     : IEntityTypeConfiguration<NotificationRecipient>

@@ -4,7 +4,7 @@ using VertexERP.Application.Common.Abstractions.Cache;
 using VertexERP.Application.Common.Abstractions.Endpoint;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Identity.Entities;
+using VertexERP.Domain.Modules.Identity.Entities;
 
 namespace VertexERP.Application.Modules.Identity.Roles.Update;
 

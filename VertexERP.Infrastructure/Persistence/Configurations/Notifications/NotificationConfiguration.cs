@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VertexERP.Domain.Module.Notifications.Entities;
+using VertexERP.Domain.Modules.Notifications.Entities;
 
 namespace VertexERP.Infrastructure.Persistence.Configurations.Notifications;
 

@@ -3,23 +3,23 @@ using VertexERP.Application.Common.Abstractions.Endpoint;
 using VertexERP.Application.Common.Abstractions.Identity;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Inventory.Entities;
-using VertexERP.Domain.Module.Inventory.Enums;
+using VertexERP.Domain.Modules.Inventory.Entities;
+using VertexERP.Domain.Modules.Inventory.Enums;
 
 namespace VertexERP.Application.Modules.Inventory.StockMovements.Receive;
 
-public sealed class Handler(IAppDbContext dbContext , ICurrentUser currentUser) : IHandler
+public sealed class Handler(IAppDbContext dbContext, ICurrentUser currentUser) : IHandler
 {
     public async Task<Result<Response>> HandleAsync(Request request, CancellationToken ct)
     {
         var stock = await dbContext.Stocks
-            .SingleOrDefaultAsync(x => x.ProductId == request.ProductId && x.WarehouseId == request.WarehouseId,ct);
+            .SingleOrDefaultAsync(x => x.ProductId == request.ProductId && x.WarehouseId == request.WarehouseId, ct);
 
         var previousQuantity = stock?.Quantity ?? 0;
 
         if (stock is null)
         {
-            stock = Stock.Create(request.ProductId,request.WarehouseId);
+            stock = Stock.Create(request.ProductId, request.WarehouseId);
 
             dbContext.Stocks.Add(stock);
         }
@@ -49,7 +49,7 @@ public sealed class Handler(IAppDbContext dbContext , ICurrentUser currentUser) 
            request.Quantity,
            stock.Quantity);
 
-        return Result<Response>.Success(response,"Stock received successfully.");
+        return Result<Response>.Success(response, "Stock received successfully.");
 
     }
 }

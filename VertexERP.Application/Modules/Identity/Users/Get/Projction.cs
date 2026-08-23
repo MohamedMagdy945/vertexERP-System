@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Identity.Entities;
+﻿using VertexERP.Domain.Modules.Identity.Entities;
 
 namespace VertexERP.Application.Modules.Identity.Users.Get;
 

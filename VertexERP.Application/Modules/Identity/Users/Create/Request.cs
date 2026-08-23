@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Identity.Enum;
+﻿using VertexERP.Domain.Modules.Identity.Enum;
 
 namespace VertexERP.Application.Modules.Identity.Users.Create;
 

@@ -1,5 +1,5 @@
 ﻿using VertexERP.Application.Shared.Pagination;
-using VertexERP.Domain.Module.Inventory.Enums;
+using VertexERP.Domain.Modules.Inventory.Enums;
 
 namespace VertexERP.Application.Modules.Inventory.StockMovements.GetList;
 

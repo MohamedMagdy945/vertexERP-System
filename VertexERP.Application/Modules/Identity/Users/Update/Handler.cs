@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Abstractions.Endpoint;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Identity.Entities;
 
 namespace VertexERP.Application.Modules.Identity.Users.Update;
 
@@ -29,6 +28,6 @@ public sealed class Handler(IAppDbContext dbContext) : IHandler
 
         await dbContext.SaveChangesAsync(ct);
 
-        return Result<Response>.Success(user.Adapt<Response>(),"User updated successfully.");
+        return Result<Response>.Success(user.Adapt<Response>(), "User updated successfully.");
     }
 }

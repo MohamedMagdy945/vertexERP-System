@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Security;
-using VertexERP.Domain.Module.Identity.Entities;
+using VertexERP.Domain.Modules.Identity.Entities;
 using VertexERP.Infrastructure.Persistence.Seeding.SeederRunner;
 
 namespace VertexERP.Infrastructure.Persistence.Seeding.Seeder.Identity;

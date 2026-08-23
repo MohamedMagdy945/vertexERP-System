@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Notifications.Enum;
+﻿using VertexERP.Domain.Modules.Notifications.Enum;
 
 namespace VertexERP.Application.Common.Abstractions.Notifications;
 

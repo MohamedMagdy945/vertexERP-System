@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VertexERP.Domain.Module.Inventory.Entities;
+using VertexERP.Domain.Modules.Inventory.Entities;
 
 namespace VertexERP.Infrastructure.Persistence.Configurations.Inventory;
 

@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using VertexERP.Domain.Module.Catalog.Entities;
+using VertexERP.Domain.Modules.Catalog.Entities;
 
 namespace VertexERP.Infrastructure.Persistence.Configurations.Catalog;
 

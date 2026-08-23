@@ -1,12 +1,10 @@
 ﻿using Mapster;
-using Microsoft.EntityFrameworkCore;
 using VertexERP.Application.Common.Abstractions.Endpoint;
 using VertexERP.Application.Common.Abstractions.Identity;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Common.Extensions;
-using VertexERP.Application.Common.Security;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Identity.Entities;
+using VertexERP.Domain.Modules.Identity.Entities;
 
 namespace VertexERP.Application.Modules.Identity.Users.Create;
 

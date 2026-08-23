@@ -3,7 +3,7 @@ using VertexERP.Application.Common.Abstractions.Identity;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Common.Types.Authentication.Contracts;
 using VertexERP.Application.Common.Types.Authentication.Models;
-using VertexERP.Domain.Module.Identity.Entities;
+using VertexERP.Domain.Modules.Identity.Entities;
 
 
 namespace VertexERP.Application.Services;

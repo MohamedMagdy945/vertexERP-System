@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Notifications.Entities;
+﻿using VertexERP.Domain.Modules.Notifications.Entities;
 
 namespace VertexERP.Application.Modules.Notifications.GetList;
 

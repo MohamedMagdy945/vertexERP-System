@@ -28,6 +28,8 @@ public static class InfrastructureRegistration
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
         });
 
+        services.AddJwtAuthentication(configuration);
+
         services.Configure<RefreshTokenSettings>(configuration.GetRequiredSection(nameof(RefreshTokenSettings)));
         services.Configure<AccessTokenSettings>(configuration.GetRequiredSection(nameof(AccessTokenSettings)));
 
@@ -40,7 +42,6 @@ public static class InfrastructureRegistration
 
         services.AddSingleton<IFileStorage, LocalFileStorage>();
 
-        services.AddJwtAuthentication(configuration);
 
         services.AddMemoryCache();
 

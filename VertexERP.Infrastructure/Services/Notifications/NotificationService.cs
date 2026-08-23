@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using VertexERP.Application.Common.Abstractions.Notifications;
-using VertexERP.Domain.Module.Notifications.Entities;
-using VertexERP.Domain.Module.Notifications.Enum;
+using VertexERP.Domain.Modules.Notifications.Entities;
+using VertexERP.Domain.Modules.Notifications.Enum;
 using VertexERP.Infrastructure.Persistence;
 
 namespace VertexERP.Infrastructure.Services.Notifications;

@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Inventory.Entities;
+﻿using VertexERP.Domain.Modules.Inventory.Entities;
 
 namespace VertexERP.Application.Modules.Inventory.Warehouses.GetById;
 

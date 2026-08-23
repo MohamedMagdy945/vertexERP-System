@@ -2,7 +2,7 @@
 using VertexERP.Application.Common.Abstractions.Identity;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Inventory.Entities;
+using VertexERP.Domain.Modules.Inventory.Entities;
 
 namespace VertexERP.Application.Modules.Inventory.StockAdjustments.Create;
 

@@ -1,5 +1,5 @@
 ﻿using VertexERP.Application.Modules.Inventory.Warehouses.Get;
-using VertexERP.Domain.Module.Inventory.Entities;
+using VertexERP.Domain.Modules.Inventory.Entities;
 
 namespace VertexERP.Application.Services.Get;
 

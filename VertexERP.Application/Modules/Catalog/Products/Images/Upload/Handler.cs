@@ -3,7 +3,7 @@ using VertexERP.Application.Common.Abstractions.Endpoint;
 using VertexERP.Application.Common.Abstractions.Persistence;
 using VertexERP.Application.Common.Abstractions.Storage;
 using VertexERP.Application.Shared.Results;
-using VertexERP.Domain.Module.Catalog.Entities;
+using VertexERP.Domain.Modules.Catalog.Entities;
 
 namespace VertexERP.Application.Modules.Catalog.Products.Images.Upload;
 
@@ -11,7 +11,7 @@ public sealed class Handler(
     IAppDbContext dbContext,
     IFileStorage fileStorage) : IHandler
 {
-    public async Task<Result<Response>> HandleAsync(Guid productId ,Request request, CancellationToken ct)
+    public async Task<Result<Response>> HandleAsync(Guid productId, Request request, CancellationToken ct)
     {
         var uploadedImagesCount = request.Images?.Count ?? 0;
 

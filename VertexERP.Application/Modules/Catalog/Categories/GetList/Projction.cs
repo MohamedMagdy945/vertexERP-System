@@ -1,4 +1,4 @@
-﻿using VertexERP.Domain.Module.Catalog.Entities;
+﻿using VertexERP.Domain.Modules.Catalog.Entities;
 
 namespace VertexERP.Application.Modules.Catalog.Categories.GetList;
 

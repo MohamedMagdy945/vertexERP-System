@@ -4,7 +4,6 @@ using VertexERP.API.Extensions;
 using VertexERP.API.Middlewares;
 using VertexERP.Application;
 using VertexERP.Infrastructure;
-using VertexERP.Infrastructure.Common.Extensions;
 using VertexERP.Infrastructure.SignalR;
 
 namespace VertexERP.API;
