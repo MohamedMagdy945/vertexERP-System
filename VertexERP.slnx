@@ -1,10 +1,12 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VertexERP.API/VertexERP.API.csproj" />
+    <Project Path="src/VertexERP.Application/VertexERP.Application.csproj" />
+    <Project Path="src/VertexERP.Domain/VertexERP.Domain.csproj" />
+    <Project Path="src/VertexERP.Infrastructure/VertexERP.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/VertexERP.Application.Tests/VertexERP.Application.Tests.csproj" Id="a9925ebc-1db6-4251-b963-3cdcd252cbfe" />
     <Project Path="tests/VertexERP.Infrastructure.Tests/VertexERP.Infrastructure.Tests.csproj" Id="bad546b5-21a1-42e3-a9f2-fb3812e5b99d" />
   </Folder>
-  <Project Path="VertexERP.API/VertexERP.API.csproj" />
-  <Project Path="VertexERP.Application/VertexERP.Application.csproj" />
-  <Project Path="VertexERP.Domain/VertexERP.Domain.csproj" />
-  <Project Path="VertexERP.Infrastructure/VertexERP.Infrastructure.csproj" />
 </Solution>

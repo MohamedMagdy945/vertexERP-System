@@ -1,0 +1,23 @@
+﻿using Microsoft.EntityFrameworkCore;
+using VertexERP.Application.Common.Abstractions.Endpoint;
+using VertexERP.Application.Common.Abstractions.Persistence;
+using VertexERP.Application.Common.Results;
+
+namespace VertexERP.Application.Modules.Catalog.Products.GetById;
+
+public sealed class Handler(IAppDbContext dbContext) : IHandler
+{
+    public async Task<Result<Response>> HandleAsync(Guid id, CancellationToken ct)
+    {
+        var category = await dbContext.Products
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .ToResponse()
+                .SingleOrDefaultAsync(ct);
+
+        if (category is null)
+            return Result<Response>.NotFound("Category not found.");
+
+        return Result<Response>.Success(category);
+    }
+}
