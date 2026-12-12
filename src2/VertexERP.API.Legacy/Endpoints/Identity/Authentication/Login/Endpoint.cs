@@ -1,11 +1,7 @@
-﻿using Microsoft.AspNetCore.Builder;
-using VertexERP.API.Extensions;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
-using VertexERP.Application.Modules.Identity.Authentication.Login;
-using VertexERP.Application.Common.Extensions;
-using VertexERP.Application.Shared.Constant;
+﻿using VertexERP.API.Extensions;
 using VertexERP.Application.Common.Results;
+using VertexERP.Application.Modules.Identity.Authentication.Login;
+using VertexERP.Application.Shared.Constant;
 
 namespace VertexERP.API.Endpoints.Identity.Authentication.Login;
 
@@ -20,7 +16,7 @@ public sealed class Endpoint : IEndpoint
             .Produces<Result<Response>>(StatusCodes.Status200OK);
     }
 
-    private static async Task<IResult> HandleAsync(Request request,Handler handler, HttpContext httpContext,
+    private static async Task<IResult> HandleAsync(Request request, Handler handler, HttpContext httpContext,
         CancellationToken ct)
     {
         var result = await handler.HandleAsync(request, ct);

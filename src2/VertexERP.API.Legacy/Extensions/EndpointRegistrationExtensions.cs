@@ -1,7 +1,5 @@
 ﻿using Asp.Versioning;
-using Serilog.Core;
 using VertexERP.API.Endpoints;
-using VertexERP.Application.Common.Abstractions.Endpoint;
 
 namespace VertexERP.API.Extensions;
 
@@ -25,15 +23,12 @@ public static class EndpointRegistrationExtensions
                            && !type.IsAbstract);
 
 
-        var logger = app.Services
-            .GetRequiredService<ILogger<Program>>();
-
         foreach (var type in endpointTypes)
         {
 
             var endpoint = Activator.CreateInstance(type) as IEndpoint;
 
-          
+
             endpoint?.MapEndpoint(versionedGroup);
         }
 

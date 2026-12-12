@@ -1,4 +1,9 @@
-@VertexERP.API_HostAddress = http://localhost:5243
+@VertexERP.API_HostAddress = http://localhost:5033
+
+GET {{VertexERP.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
 
 GET {{VertexERP.API_HostAddress}}/weatherforecast/
 Accept: application/json

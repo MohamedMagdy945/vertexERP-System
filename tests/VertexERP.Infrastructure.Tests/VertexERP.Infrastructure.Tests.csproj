@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\VertexERP.Infrastructure\VertexERP.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src2\VertexERP.Infrastructure.Legacy\VertexERP.Infrastructure.Legacy.csproj" />
   </ItemGroup>
 
   <ItemGroup>

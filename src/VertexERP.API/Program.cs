@@ -1,72 +1,41 @@
-using Serilog;
-using VertexERP.API.Configurations;
-using VertexERP.API.Extensions;
-using VertexERP.API.Infrastructure.ExceptionHandling;
-using VertexERP.API.Infrastructure.Middlewares;
-using VertexERP.Application;
-using VertexERP.Infrastructure;
-using VertexERP.Infrastructure.SignalR;
+var builder = WebApplication.CreateBuilder(args);
 
-namespace VertexERP.API;
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
 
-public class Program
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
 {
-    public static async Task Main(string[] args)
-    {
-        LoggingConfiguration.ConfigureBootstrapLogger();
+    app.MapOpenApi();
+}
 
-        try
-        {
-            Log.Information("Starting VertexERP API");
+app.UseHttpsRedirection();
 
-            var builder = WebApplication.CreateBuilder(args);
+var summaries = new[]
+{
+    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+};
 
-            // Add services to the container.
-            builder.AddSerilogLogging();
-            builder.Services.AddSwaggerConfiguration();
-            builder.Services.AddApiVersioningConfiguration();
+app.MapGet("/weatherforecast", () =>
+{
+    var forecast =  Enumerable.Range(1, 5).Select(index =>
+        new WeatherForecast
+        (
+            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            Random.Shared.Next(-20, 55),
+            summaries[Random.Shared.Next(summaries.Length)]
+        ))
+        .ToArray();
+    return forecast;
+})
+.WithName("GetWeatherForecast");
 
-            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-            builder.Services.AddProblemDetails();
-            builder.Services.AddHttpContextAccessor();
+app.Run();
 
-            builder.Services.AddApplicationServices();
-            builder.Services.AddAuthorizationConfiguration();
-            builder.Services.AddJsonConfiguration();
-
-            builder.Services.AddInfrastructureServices(builder.Configuration);
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-
-            app.UseSwaggerDocumentation();
-
-            //await app.SeedDataAsync();
-
-            app.UseMiddleware<CorrelationIdMiddleware>();
-
-            app.UseExceptionHandler();
-
-            app.UseMiddleware<RequestResponseLoggingMiddleware>();
-
-            app.UseAuthentication();
-
-            app.UseAuthorization();
-
-            app.MapEndpoints();
-
-            app.MapHub<NotificationHub>("/hubs/notifications");
-
-            app.Run();
-        }
-        catch (Exception ex)
-        {
-            Log.Fatal(ex, "Application terminated unexpectedly");
-        }
-        finally
-        {
-            Log.CloseAndFlush();
-        }
-    }
+record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+{
+    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
