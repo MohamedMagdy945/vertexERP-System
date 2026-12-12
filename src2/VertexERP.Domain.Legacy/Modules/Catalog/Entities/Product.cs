@@ -14,19 +14,15 @@ public sealed class Product : Entity
     public decimal CostPrice { get; private set; }
     public decimal SellingPrice { get; private set; }
 
-    // Relationships
-    public Guid CategoryId { get; private set; }
-    public Category Category { get; private set; } = default!;
-    public Guid UnitId { get; private set; }
-    public MeasurementUnit Unit { get; private set; } = default!;
+
     // Status
     public bool IsAvailable { get; private set; }
+
     // Navigation Collections
-    public ICollection<ProductImage> Images { get; } = [];
     private Product() { }
 
-    public Product(string name, string code, decimal costPrice, decimal sellingPrice
-                    , Guid categoryId, Guid unitId, string? barcode = null, string? description = null)
+    public Product(string name, string code, decimal costPrice, decimal sellingPrice,
+                     string? barcode = null, string? description = null)
     {
         Name = name;
         Code = code;
@@ -35,9 +31,7 @@ public sealed class Product : Entity
 
         CostPrice = costPrice;
         SellingPrice = sellingPrice;
-        CategoryId = categoryId;
 
-        UnitId = unitId;
         IsAvailable = true;
     }
 
@@ -51,8 +45,7 @@ public sealed class Product : Entity
         CostPrice = costPrice;
         SellingPrice = sellingPrice;
 
-        CategoryId = categoryId;
-        UnitId = unitId;
+
 
         MarkAsUpdated();
     }
@@ -68,30 +61,5 @@ public sealed class Product : Entity
         IsAvailable = false;
         MarkAsUpdated();
     }
-    public void AddImages(IEnumerable<string> imagePaths)
-    {
-        foreach (var path in imagePaths)
-        {
-            if (string.IsNullOrWhiteSpace(path)) continue;
 
-            Images.Add(new ProductImage(path));
-        }
-    }
-    public void AddImage(string path)
-    {
-
-        if (string.IsNullOrWhiteSpace(path)) return;
-
-        Images.Add(new ProductImage(path));
-
-    }
-    public void RemoveImage(Guid imageId)
-    {
-        var image = Images.FirstOrDefault(x => x.Id == imageId);
-
-        if (image is null)
-            return;
-
-        Images.Remove(image);
-    }
 }

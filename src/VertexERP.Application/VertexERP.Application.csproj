@@ -1,7 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\VertexERP.Domain\VertexERP.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Modules\Catalog\Product\Create\" />
+    <Folder Include="Modules\Catalog\Product\Delete\" />
+    <Folder Include="Modules\Catalog\Product\Get\" />
+    <Folder Include="Modules\Catalog\Product\Update\" />
   </ItemGroup>
 
   <PropertyGroup>
