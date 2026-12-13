@@ -5,14 +5,4 @@
     <Project Path="src/VertexERP.Domain/VertexERP.Domain.csproj" />
     <Project Path="src/VertexERP.Infrastructure/VertexERP.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/src2/">
-    <Project Path="src2/VertexERP.API.Legacy/VertexERP.API.Legacy.csproj" />
-    <Project Path="src2/VertexERP.Application.Legacy/VertexERP.Application.Legacy.csproj" />
-    <Project Path="src2/VertexERP.Domain.Legacy/VertexERP.Domain.Legacy.csproj" />
-    <Project Path="src2/VertexERP.Infrastructure.Legacy/VertexERP.Infrastructure.Legacy.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/VertexERP.Application.Tests/VertexERP.Application.Tests.csproj" Id="a9925ebc-1db6-4251-b963-3cdcd252cbfe" />
-    <Project Path="tests/VertexERP.Infrastructure.Tests/VertexERP.Infrastructure.Tests.csproj" Id="bad546b5-21a1-42e3-a9f2-fb3812e5b99d" />
-  </Folder>
 </Solution>
